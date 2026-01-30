@@ -17,9 +17,10 @@ import garnetSmule from '../textures/garnet-smule.jpg'
 class Garnet {
   constructor(color) {
     const textureLoader = new TextureLoader()
+    const texture = textureLoader.load(garnetSmule)
 
     this.geometry = new BoxGeometry()
-    this.material = new MeshPhongMaterial({ color, map: textureLoader.load(garnetSmule) })
+    this.material = new MeshPhongMaterial({ color, map: texture })
     this.mesh = new Mesh(this.geometry, this.material)
   }
 

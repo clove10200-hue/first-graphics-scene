@@ -6,22 +6,22 @@ import { Tween, Ease } from '@createjs/tweenjs'
 //
 // prettier-ignore
 const BASE_VERTICES = [
-  [-1,    0,    0], // 0: Left middle.
-  [ 0,    0,  0.5], // 1: Front middle.
-  [ 1,    0,    0], // 2: Right middle.
-  [ 0,    0, -0.5], // 3: Back middle.
-  [ 0, 1.75,    0], // 4: Top.
-  [ 0, -0.5,    0]  // 5: Bottom.
+  [-1, 0, 0], // 0: Left middle.
+  [0, 0, 0.5], // 1: Front middle.
+  [1, 0, 0], // 2: Right middle.
+  [0, 0, -0.5], // 3: Back middle.
+  [0, 1.75, 0], // 4: Top.
+  [0, -0.5, 0]  // 5: Bottom.
 ]
 
 // prettier-ignore
 const BASE_COLORS = [
-  [   1,    1,   0.5], // 0: Bright yellow-ish.
-  [ 0.5,    1,   0.5], // 1: Light green.
-  [   1,    1,   0.5], // 2: Bright yellow-ish.
-  [   0,  0.5,     0], // 3. Medium green.
-  [0.25,    1,  0.75], // 4: Light cyan-ish.
-  [ 0.5,  0.2,     0]  // 5: Dark orange-ish.
+  [1, 1, 1], // 0: Bright yellow-ish.
+  [0.5, 1, 0.5], // 1: Light green.
+  [1, 1, 0.5], // 2: Bright yellow-ish.
+  [0, 0.5, 0], // 3. Medium green.
+  [1, 0, 0], // 4: Light cyan-ish.
+  [0, 0, 1]  // 5: Dark orange-ish.
 ]
 
 /**

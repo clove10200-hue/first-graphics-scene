@@ -10,7 +10,7 @@ import './App.css'
 
 import { createDemoUniverse } from './universes/demo-universe'
 
-const DEFAULT_FIELD_OF_VIEW = 75
+const DEFAULT_FIELD_OF_VIEW = 100
 const DEFAULT_NEAR_PLANE = 0.1
 const DEFAULT_FAR_PLANE = 1000
 
