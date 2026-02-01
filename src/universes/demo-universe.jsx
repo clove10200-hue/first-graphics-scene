@@ -23,7 +23,7 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   const renderer = new WebGLRenderer()
   renderer.setSize(width, height)
 
-  scene.add(new AmbientLight('white', 0.5))
+  scene.add(new AmbientLight('white', .5))
   scene.background = new Color(0x57B8FF)
   camera.position.set(0, 10, -.5)
   camera.lookAt(0, -40, 0)
@@ -42,9 +42,10 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   scene.add(groundMesh)
  
   const arrow = new Arrow()
-  arrow.group.scale.x = .1
-  arrow.group.scale.y = .1
-  arrow.group.scale.z = .1
+  arrow.group.scale.x = .3
+  arrow.group.scale.y = .3
+  arrow.group.scale.z = .3
+  arrow.group.rotation.x = 1.5
   scene.add(arrow.group)
 
   // const garnet = new Garnet('gray')
