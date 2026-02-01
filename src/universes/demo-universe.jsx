@@ -8,6 +8,8 @@ import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight
 
 import { TextureLoader } from 'three'
 
+import Arrow from '../cast/arrow'
+
 import gdTexture from '../textures/grassTexture.png'
 
 const DEFAULT_ROTATION_RATE = 0.01
@@ -38,6 +40,9 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   const groundMaterial = new MeshPhongMaterial({ map: groundTexture })
   const groundMesh = new Mesh(groundGeometry, groundMaterial)
   scene.add(groundMesh)
+ 
+  const arrow = new Arrow()
+  scene.add(arrow.group)
 
   // const garnet = new Garnet('gray')
   // // scene.add(garnet.mesh)
