@@ -42,6 +42,9 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   scene.add(groundMesh)
  
   const arrow = new Arrow()
+  arrow.group.scale.x = .1
+  arrow.group.scale.y = .1
+  arrow.group.scale.z = .1
   scene.add(arrow.group)
 
   // const garnet = new Garnet('gray')

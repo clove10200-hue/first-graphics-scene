@@ -6,9 +6,9 @@ import { BoxGeometry } from 'three/webgpu'
 const createArrowheadGeometry = () => {
 //prettier-ignore
 const ARROWHEAD_VERTICIES = [
-[0,  2,  0],
+[0,  1,  0],
 [4,  0,  2],
-[0, -2,  0],
+[0, -1,  0],
 [-4, 0,  2],
 [0,  0, -4]
 ]
