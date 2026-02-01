@@ -64,11 +64,11 @@ class Arrow{
         shaftMesh.position.z = 24
 
         const fletchingGeometryOne = new BoxGeometry(.1, 4, 10)
-        const fletchMeshOne = new Mesh(fletchingGeometryOne, new MeshPhongMaterial({color: 'red'}))
+        const fletchMeshOne = new Mesh(fletchingGeometryOne, new MeshStandardMaterial({color: 'red'}))
         fletchMeshOne.position.z = 37
 
         const fletchingGeometryTwo = new BoxGeometry(.1, 4, 10)
-        const fletchMeshTwo = new Mesh(fletchingGeometryTwo, new MeshPhongMaterial({color: 'red'}))
+        const fletchMeshTwo = new Mesh(fletchingGeometryTwo, new MeshStandardMaterial({color: 'red'}))
         fletchMeshTwo.position.z = 37
         fletchMeshTwo.rotation.z = 1.5708
 
