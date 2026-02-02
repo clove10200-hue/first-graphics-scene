@@ -62,15 +62,6 @@ const App = () => {
     updateTheUniverse()
   }, [viewport])
 
-  const handleFlex = event => {
-    universe.cast.garnet.flex()
-  }
-
-  const handleReset = event => {
-    universe.cast.garnet.reset()
-    universe.cast.peridot.reset()
-  }
-
   const handleMouseDown = event => {
     setCameraControl(true)
   }
@@ -91,12 +82,20 @@ const App = () => {
     setCameraControl(false)
   }
 
-  const handleTurn = event => {
-    universe.turn()
-  }
-
   const handleStop = event => {
     universe.stop()
+  }
+
+  const handleAdd = event => {
+    universe.addArrow()
+  }
+
+  const handleRemove = event => {
+    universe.removeArrow()
+  } 
+
+  const handleMove = event => {
+    universe.move()
   }
 
   return (
@@ -105,18 +104,18 @@ const App = () => {
       <main ref={viewport} onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp}></main>
       <footer>
         <section>
-          <button disabled={!universe} onClick={handleFlex}>
-            Flex
+          <button disabled={!universe} onClick={handleAdd}>
+            Nock Arrow
           </button>
 
-          <button disabled={!universe} onClick={handleReset}>
-            Reset
+          <button disabled={!universe} onClick={handleRemove}>
+            Retrieve Arrow
           </button>
         </section>
 
         <section>
-          <button disabled={!universe} onClick={handleTurn}>
-            Turn
+          <button disabled={!universe} onClick={handleMove}>
+            Fire!
           </button>
 
           <button disabled={!universe} onClick={handleStop}>

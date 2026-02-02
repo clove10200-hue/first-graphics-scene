@@ -13,6 +13,12 @@ import Arrow from '../cast/arrow'
 import gdTexture from '../textures/grassTexture.png'
 
 const DEFAULT_ROTATION_RATE = 0.01
+const DEFAULT_MOVEMENT_RATE_Y = 0.02
+const DEFAULT_ARROW_SCALE = 0.1
+const DEFAULT_ARROW_ROTATION_X = 1.517
+const DEFAULT_ARROW_X_POSITION = 4
+const DEFAULT_ARROW_Y_POSITION = 4
+const DEFAULT_ARROW_Z_POSITION = 4
 
 const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane }) => {
   const scene = new Scene()
@@ -34,6 +40,7 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   scene.add(directionalLight)
   scene.add(directionalLight.target)
 
+  const arrow = new Arrow()
 
   const groundGeometry = new PlaneGeometry(30, 30)
   const groundTexture = textureLoader.load(gdTexture)
@@ -41,12 +48,12 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   const groundMesh = new Mesh(groundGeometry, groundMaterial)
   scene.add(groundMesh)
  
-  const arrow = new Arrow()
-  arrow.group.scale.x = .3
-  arrow.group.scale.y = .3
-  arrow.group.scale.z = .3
-  arrow.group.rotation.x = 1.5
-  scene.add(arrow.group)
+  // const arrow = new Arrow()
+  // arrow.group.scale.x = .3
+  // arrow.group.scale.y = .3
+  // arrow.group.scale.z = .3
+  // arrow.group.rotation.x = 1.5
+  // scene.add(arrow.group)
 
   // const garnet = new Garnet('gray')
   // // scene.add(garnet.mesh)
@@ -136,14 +143,30 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   // const jhMesh = new Mesh(jhGeometry, material)
   // scene.add(jhMesh)
 
-  // Turning is a universe-specific behavior: you can decide what these can be.
-  let turning = false
-  const turn = () => {
-    turning = true
+  // Moving is a universe-specific behavior: you can decide what these can be.
+  let moving = false
+  const move = () => {
+    moving = true
   }
 
   const stop = () => {
-    turning = false
+    moving = false
+  }
+
+  const addArrow = () => {
+    arrow.group.scale.x = DEFAULT_ARROW_SCALE
+    arrow.group.scale.y = DEFAULT_ARROW_SCALE
+    arrow.group.scale.z = DEFAULT_ARROW_SCALE
+    arrow.group.rotation.x = DEFAULT_ARROW_ROTATION_X
+    arrow.group.position.set(DEFAULT_ARROW_X_POSITION, DEFAULT_ARROW_Y_POSITION, DEFAULT_ARROW_Z_POSITION)
+    scene.add(arrow.group)
+    moving = false
+  }
+
+  const removeArrow = () => {
+    arrow.group.position.set(DEFAULT_ARROW_X_POSITION, DEFAULT_ARROW_Y_POSITION, DEFAULT_ARROW_Z_POSITION)
+    scene.remove(arrow.group)
+    moving = false
   }
 
   const animate = () => {
@@ -156,6 +179,9 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
     //   peridot.group.rotation.x -= DEFAULT_ROTATION_RATE / 2
     //   peridot.group.rotation.y -= DEFAULT_ROTATION_RATE / 4
     // }
+    if (moving) {
+      arrow.group.position.y += DEFAULT_MOVEMENT_RATE_Y
+    }
 
     renderer.render(scene, camera)
   }
@@ -164,8 +190,10 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
     camera,
     renderer,
     animate,
-    turn,
     stop,
+    addArrow,
+    removeArrow,
+    move
   }
 }
 
