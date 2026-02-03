@@ -42,18 +42,14 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
 
   const arrow = new Arrow()
 
-  const groundGeometry = new PlaneGeometry(30, 30)
+  const groundGeometry = new PlaneGeometry(100, 100)
   const groundTexture = textureLoader.load(gdTexture)
   const groundMaterial = new MeshPhongMaterial({ map: groundTexture })
   const groundMesh = new Mesh(groundGeometry, groundMaterial)
   scene.add(groundMesh)
  
-  // const arrow = new Arrow()
-  // arrow.group.scale.x = .3
-  // arrow.group.scale.y = .3
-  // arrow.group.scale.z = .3
-  // arrow.group.rotation.x = 1.5
-  // scene.add(arrow.group)
+  const arrowVelocity = {x:0, y:0.01, z:0}
+  const arrowAcceleration = {x:0, y:0, z:-0.0001}
 
   // const garnet = new Garnet('gray')
   // // scene.add(garnet.mesh)
@@ -167,21 +163,42 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
     arrow.group.position.set(DEFAULT_ARROW_X_POSITION, DEFAULT_ARROW_Y_POSITION, DEFAULT_ARROW_Z_POSITION)
     scene.remove(arrow.group)
     moving = false
+    arrowVelocity.x = 0
+    arrowVelocity.y = 0.01 
+    arrowVelocity.z = 0
+
+    arrowAcceleration.x = 0
+    arrowAcceleration.y = 0
+    arrowAcceleration.z = -0.0001
+
+    lastTimestamp = null
   }
 
-  const animate = () => {
+  let lastTimestamp = null
+  const animate = timestamp => {
     window.requestAnimationFrame(animate)
 
-    // if (turning) {
-    //   garnet.mesh.rotation.x += DEFAULT_ROTATION_RATE
-    //   garnet.mesh.rotation.y += DEFAULT_ROTATION_RATE
-
-    //   peridot.group.rotation.x -= DEFAULT_ROTATION_RATE / 2
-    //   peridot.group.rotation.y -= DEFAULT_ROTATION_RATE / 4
-    // }
-    if (moving) {
-      arrow.group.position.y += DEFAULT_MOVEMENT_RATE_Y
+    if(lastTimestamp === null){
+      lastTimestamp = timestamp
     }
+
+    const deltaTimestamp = timestamp - lastTimestamp
+
+    if (moving) {
+      arrow.group.position.x += arrowVelocity.x * deltaTimestamp
+      arrow.group.position.y += arrowVelocity.y * deltaTimestamp
+      arrow.group.position.z += arrowVelocity.z * deltaTimestamp
+
+      arrowVelocity.x += arrowAcceleration.x * deltaTimestamp
+      arrowVelocity.y += arrowAcceleration.y * deltaTimestamp
+      arrowVelocity.z += arrowAcceleration.z * deltaTimestamp
+    }
+
+    if(arrow.group.position.z < groundMesh.position.z){
+      removeArrow()
+    }
+
+    lastTimestamp = timestamp
 
     renderer.render(scene, camera)
   }
