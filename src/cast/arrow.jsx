@@ -3,7 +3,7 @@ import { BoxGeometry } from 'three/webgpu'
 //Texture taken from Rob Tuytel, via https://polyhaven.com/a/plywood
 import wood from '../textures/wood.jpg'
 
-
+//Arrowhead geometry chosen to be faceted for obvious reasons, needs to be bladed to be a good arrowhead
 const createArrowheadGeometry = () => {
 //prettier-ignore
 const ARROWHEAD_VERTICIES = [
@@ -20,16 +20,17 @@ const ARROWHEAD_VERTICIES_COLORS = [
     [  0.3,   0.3,   0.3]
 ]
 
-//prettier-ignore
+//prettier-ignore                                                                    //When viewing the arrowhead from the rear:
 const ARROWHEAD_POSITION = [
-    ...ARROWHEAD_VERTICIES[0], ...ARROWHEAD_VERTICIES[2], ...ARROWHEAD_VERTICIES[1],
-    ...ARROWHEAD_VERTICIES[0], ...ARROWHEAD_VERTICIES[3], ...ARROWHEAD_VERTICIES[2],
-    ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[0], ...ARROWHEAD_VERTICIES[1],
-    ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[3], ...ARROWHEAD_VERTICIES[0],
-    ...ARROWHEAD_VERTICIES[3], ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[2],
-    ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[1], ...ARROWHEAD_VERTICIES[2]
+    ...ARROWHEAD_VERTICIES[0], ...ARROWHEAD_VERTICIES[2], ...ARROWHEAD_VERTICIES[1], //Back left
+    ...ARROWHEAD_VERTICIES[0], ...ARROWHEAD_VERTICIES[3], ...ARROWHEAD_VERTICIES[2], //Back right
+    ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[0], ...ARROWHEAD_VERTICIES[1], //Upper left
+    ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[3], ...ARROWHEAD_VERTICIES[0], //Upper Right
+    ...ARROWHEAD_VERTICIES[3], ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[2], //Lower left
+    ...ARROWHEAD_VERTICIES[4], ...ARROWHEAD_VERTICIES[1], ...ARROWHEAD_VERTICIES[2]  //Lower right
 ]
 
+//prettier-ignore                                                                   //Simple coloring to better give the arrowtip the impression of being bladed
 const ARROWHEAD_COLORS = [
     ...ARROWHEAD_VERTICIES_COLORS[1], ...ARROWHEAD_VERTICIES_COLORS[1], ...ARROWHEAD_VERTICIES_COLORS[1],
     ...ARROWHEAD_VERTICIES_COLORS[1], ...ARROWHEAD_VERTICIES_COLORS[1], ...ARROWHEAD_VERTICIES_COLORS[1],
@@ -51,7 +52,7 @@ return arrowheadGeometry
 class Arrow{
     constructor(){
         const arrowheadGeometry = createArrowheadGeometry()
-        const arrowheadMesh = new Mesh(arrowheadGeometry, new MeshStandardMaterial({vertexColors: true, metalness: 1.0, roughness: 0.2}))
+        const arrowheadMesh = new Mesh(arrowheadGeometry, new MeshStandardMaterial({vertexColors: true, metalness: 1.0, roughness: 0.8}))
         
         arrowheadMesh.position.z = 5
 
