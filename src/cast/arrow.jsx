@@ -61,7 +61,7 @@ class Arrow{
         const shaftGeometry = new CylinderGeometry(.5, .5, 40, 10, 10)
         const shaftMaterial = new MeshStandardMaterial({ map: shaftTexture })
         const shaftMesh = new Mesh(shaftGeometry, shaftMaterial)
-        shaftMesh.rotation.x = 1.5708
+        shaftMesh.rotation.x = Math.PI/2
         shaftMesh.position.z = 24
 
         const fletchingGeometryOne = new BoxGeometry(.1, 4, 10)
@@ -71,7 +71,7 @@ class Arrow{
         const fletchingGeometryTwo = new BoxGeometry(.1, 4, 10)
         const fletchMeshTwo = new Mesh(fletchingGeometryTwo, new MeshStandardMaterial({color: 'red'}))
         fletchMeshTwo.position.z = 37
-        fletchMeshTwo.rotation.z = 1.5708
+        fletchMeshTwo.rotation.z = Math.PI/2
 
         this.group = new Group()
         this.group.add(arrowheadMesh)

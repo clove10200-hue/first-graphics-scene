@@ -4,19 +4,16 @@
  *
  * The starter version of the scene manager is adapted from the introductory code provided by three.js.
  */
-import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight, Mesh, MeshPhongMaterial, SphereGeometry, Group, PlaneGeometry, Color } from 'three'
-
+import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight, Mesh, MeshPhongMaterial, PlaneGeometry, Color } from 'three'
+import * as THREE from 'three';
 import { TextureLoader } from 'three'
-
 import Arrow from '../cast/arrow'
 import Target from '../cast/target'
-
 import gdTexture from '../textures/grassTexture.png'
 
-const DEFAULT_ROTATION_RATE = 0.01
-const DEFAULT_MOVEMENT_RATE_Y = 0.02
+const TARGET_RADIUS = 5.4
 const DEFAULT_ARROW_SCALE = 0.1
-const DEFAULT_ARROW_ROTATION_X = 1.517
+const DEFAULT_ARROW_ROTATION_X = Math.PI/2
 const DEFAULT_ARROW_X_POSITION = 4
 const DEFAULT_ARROW_Y_POSITION = 4
 const DEFAULT_ARROW_Z_POSITION = 4
@@ -26,7 +23,6 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   const camera = new PerspectiveCamera(100, width / height, nearPlane, farPlane)
   const textureLoader = new TextureLoader()
 
-  // scene.background = new Color('')
   const renderer = new WebGLRenderer()
   renderer.setSize(width, height)
 
@@ -42,8 +38,13 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   scene.add(directionalLight.target)
 
   const arrow = new Arrow()
+  const arrowPosition = new THREE.Vector3()
+  arrow.group.children[0].getWorldPosition(arrowPosition) //gets position of center of arrowhead
 
-  const target = new Target({ position: [0, -40, 0], scale: 3, showPole: true })
+  const target = new Target({ position: [0, 25, 0], scale: 3, showPole: true })
+  const targetPosition = new THREE.Vector3()
+  target.group.children[0].getWorldPosition(targetPosition)  //gets position of center of target
+  target.group.rotation.z = Math.PI
   scene.add(target.group)
 
   const groundGeometry = new PlaneGeometry(100, 100)
@@ -127,13 +128,16 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
     arrowAcceleration.x = 0
     arrowAcceleration.y = 0
     arrowAcceleration.z = -0.000005
-
     lastTimestamp = null
   }
 
   let lastTimestamp = null
   const animate = timestamp => {
     window.requestAnimationFrame(animate)
+    scene.updateMatrixWorld(true)
+
+    arrow.group.children[0].getWorldPosition(arrowPosition)
+    target.group.children[0].getWorldPosition(targetPosition) //updates position of target and arrowhead for collision detection
 
     if(lastTimestamp === null){
       lastTimestamp = timestamp
@@ -155,6 +159,10 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
       removeArrow()
     }
 
+    if(arrow.group.position.y > target.group.position.y && arrowPosition.distanceTo(targetPosition) < TARGET_RADIUS){
+      stop()
+    }
+    
     lastTimestamp = timestamp
 
     renderer.render(scene, camera)
