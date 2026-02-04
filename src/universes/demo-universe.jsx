@@ -4,7 +4,7 @@
  *
  * The starter version of the scene manager is adapted from the introductory code provided by three.js.
  */
-import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight, Mesh, MeshPhongMaterial, PlaneGeometry, Color } from 'three'
+import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight, Mesh, MeshStandardMaterial, PlaneGeometry, Color } from 'three'
 import * as THREE from 'three';
 import { TextureLoader } from 'three'
 import Arrow from '../cast/arrow'
@@ -14,6 +14,8 @@ import gdTexture from '../textures/grassTexture.png'
 const TARGET_RADIUS = 5.4
 const DEFAULT_ARROW_SCALE = 0.1
 const DEFAULT_ARROW_ROTATION_X = Math.PI/2
+const DEFAULT_GRAVITY = -0.0000098
+const DEFAULT_ARROW_SPEED = 0.05
 const DEFAULT_ARROW_X_POSITION = 4
 const DEFAULT_ARROW_Y_POSITION = 4
 const DEFAULT_ARROW_Z_POSITION = 4
@@ -26,13 +28,13 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   const renderer = new WebGLRenderer()
   renderer.setSize(width, height)
 
-  scene.add(new AmbientLight('white', .5))
+  scene.add(new AmbientLight('white', 0.2))
   scene.background = new Color(0x57B8FF)
   camera.position.set(0, 10, -.5)
   camera.lookAt(0, -40, 0)
 
   const directionalLight = new DirectionalLight('white', 1)
-  directionalLight.position.set(-1.5, 1, 2)
+  directionalLight.position.set(20, -15, 15)
   directionalLight.target.position.set(0, 0, 0)
   scene.add(directionalLight)
   scene.add(directionalLight.target)
@@ -40,6 +42,8 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   const arrow = new Arrow()
   const arrowPosition = new THREE.Vector3()
   arrow.group.children[0].getWorldPosition(arrowPosition) //gets position of center of arrowhead
+  const arrowVelocity = {x:0, y:DEFAULT_ARROW_SPEED, z:0} //vectors defining initial velocity/acceleration of arrow
+  const arrowAcceleration = {x:0, y:0, z:DEFAULT_GRAVITY}
 
   const target = new Target({ position: [0, 25, 0], scale: 3, showPole: true })
   const targetPosition = new THREE.Vector3()
@@ -49,12 +53,9 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
 
   const groundGeometry = new PlaneGeometry(100, 100)
   const groundTexture = textureLoader.load(gdTexture)
-  const groundMaterial = new MeshPhongMaterial({ map: groundTexture })
+  const groundMaterial = new MeshStandardMaterial({ map: groundTexture })
   const groundMesh = new Mesh(groundGeometry, groundMaterial)
   scene.add(groundMesh)
- 
-  const arrowVelocity = {x:0, y:0.05, z:0}
-  const arrowAcceleration = {x:0, y:0, z:-0.000005}
 
   // Moving is a universe-specific behavior: you can decide what these can be.
   let moving = false
@@ -70,28 +71,36 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
    * Function that moves arrow to the left one unit, as seen from behind. 
    */
   const arrowLeft = () => {
+    if(!moving){
     arrow.group.position.x += -1
+    }
   }
 
   /**
    * Function that moves arrow to the right one unit, as seen from behind. 
    */
   const arrowRight = () => {
+    if(!moving){
     arrow.group.position.x += 1
+    }
   }
 
   /**
    * Function that moves arrow up one unit, as seen from behind. 
    */
   const arrowUp = () => {
+    if(!moving){
     arrow.group.position.z += 1
+    }
   }
 
   /**
    * Function that moves arrow down one unit, as seen from behind. 
    */
   const arrowDown = () => {
+    if(!moving){
     arrow.group.position.z += -1
+    }
   }
 
   /**
@@ -122,12 +131,12 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
     scene.remove(arrow.group)
     moving = false
     arrowVelocity.x = 0
-    arrowVelocity.y = 0.05 
+    arrowVelocity.y = DEFAULT_ARROW_SPEED 
     arrowVelocity.z = 0
 
     arrowAcceleration.x = 0
     arrowAcceleration.y = 0
-    arrowAcceleration.z = -0.000005
+    arrowAcceleration.z = DEFAULT_GRAVITY
     lastTimestamp = null
   }
 
