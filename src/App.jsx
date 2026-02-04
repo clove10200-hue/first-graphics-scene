@@ -98,6 +98,22 @@ const App = () => {
     universe.move()
   }
 
+  const handleLeft = event => {
+    universe.arrowLeft()
+  }
+
+  const handleRight = event => {
+    universe.arrowRight()
+  }
+
+  const handleUp = event => {
+    universe.arrowUp()
+  }
+
+  const handleDown = event => {
+    universe.arrowDown()
+  }
+
   return (
     <section className="App">
       <header></header>
@@ -112,7 +128,20 @@ const App = () => {
             Retrieve Arrow
           </button>
         </section>
-
+        <section>
+          <button disabled={!universe} onClick={handleRight}>
+            Arrow Right
+          </button>
+          <button disabled={!universe} onClick={handleLeft}>
+            Arrow Left
+          </button>
+          <button disabled={!universe} onClick={handleUp}>
+            Arrow Up
+          </button>
+          <button disabled={!universe} onClick={handleDown}>
+            Arrow Down
+          </button>
+        </section>
         <section>
           <button disabled={!universe} onClick={handleMove}>
             Fire!
