@@ -53,30 +53,52 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
 
   // Moving is a universe-specific behavior: you can decide what these can be.
   let moving = false
+
+  /**
+   * Function whose flag flips the moving bool to true when called. Used to activate the animation loop for the arrow.
+   */
   const move = () => {
     moving = true
   }
 
+  /**
+   * Function that moves arrow to the left one unit, as seen from behind. 
+   */
   const arrowLeft = () => {
     arrow.group.position.x += -1
   }
 
+  /**
+   * Function that moves arrow to the right one unit, as seen from behind. 
+   */
   const arrowRight = () => {
     arrow.group.position.x += 1
   }
 
+  /**
+   * Function that moves arrow up one unit, as seen from behind. 
+   */
   const arrowUp = () => {
     arrow.group.position.z += 1
   }
 
+  /**
+   * Function that moves arrow down one unit, as seen from behind. 
+   */
   const arrowDown = () => {
     arrow.group.position.z += -1
   }
 
+  /**
+   * Function whose flag flips the moving bool to false when called. Used to deactivate the animation loop for the arrow.
+   */
   const stop = () => {
     moving = false
   }
 
+  /**
+   * Function for adding an arrow object to the scene. Places the object stationary and at the default spawn location for the arrow and rotates it to point parallel with the ground. 
+   */
   const addArrow = () => {
     arrow.group.scale.x = DEFAULT_ARROW_SCALE
     arrow.group.scale.y = DEFAULT_ARROW_SCALE
@@ -87,6 +109,9 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
     moving = false
   }
 
+  /**
+   * Function for removing an arrow object from the scene. Resets the arrow's position, velocity and acceleration vector values back to its defaults. 
+   */
   const removeArrow = () => {
     arrow.group.position.set(DEFAULT_ARROW_X_POSITION, DEFAULT_ARROW_Y_POSITION, DEFAULT_ARROW_Z_POSITION)
     scene.remove(arrow.group)
