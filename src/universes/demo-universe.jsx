@@ -9,6 +9,7 @@ import { Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight
 import { TextureLoader } from 'three'
 
 import Arrow from '../cast/arrow'
+import Target from '../cast/target'
 
 import gdTexture from '../textures/grassTexture.png'
 
@@ -41,6 +42,9 @@ const createDemoUniverse = ({ fieldOfView, width, height, nearPlane, farPlane })
   scene.add(directionalLight.target)
 
   const arrow = new Arrow()
+
+  const target = new Target({ position: [0, -40, 0], scale: 3, showPole: true })
+  scene.add(target.group)
 
   const groundGeometry = new PlaneGeometry(100, 100)
   const groundTexture = textureLoader.load(gdTexture)
